@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azone-248 AC Remote Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --card: #141d2e;
+    --card2: #1c2840;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8edf5;
+    --muted: #7a8899;
+    --accent: #4fc3f7;
+    --accent2: #0288d1;
+    --lcd-bg: #b8c9a3;
+    --lcd-dark: #1a3a1a;
+    --cool: #e0f4ff;
+    --cool-text: #0d47a1;
+    --cool-border: #90caf9;
+    --warm: #fff3e0;
+    --warm-text: #bf360c;
+    --warm-border: #ffcc80;
+    --dry: #f3e5f5;
+    --dry-text: #4a148c;
+    --dry-border: #ce93d8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,15,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 800;
+    color: var(--text);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-brand span { color: var(--accent); }
+  .nav-badge {
+    background: var(--accent2);
+    color: #fff;
+    font-size: 9px; font-weight: 700;
+    padding: 2px 7px; border-radius: 100px;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a {
+    color: var(--muted); font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 80px 2rem 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(79,195,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(79,195,247,0.08);
+    border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem; font-weight: 300;
+    max-width: 480px; margin: 0 auto 32px;
+    line-height: 1.7;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  /* ── PRESET CARDS ── */
+  .presets-section { padding: 0 2rem 60px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .preset-card {
+    border-radius: 20px;
+    padding: 28px 24px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative; overflow: hidden;
+    user-select: none;
+  }
+  .preset-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: inherit;
+  }
+  .preset-card:hover { transform: translateY(-4px); }
+  .preset-card:active { transform: scale(0.97); }
+  .preset-card.cool { background: #0d2a3f; border-color: #1565c0; }
+  .preset-card.warm { background: #2d1a0a; border-color: #bf360c; }
+  .preset-card.dry  { background: #1e0d2d; border-color: #6a1b9a; }
+  .preset-card.selected.cool { background: #1565c0; border-color: #42a5f5; }
+  .preset-card.selected.warm { background: #bf360c; border-color: #ff7043; }
+  .preset-card.selected.dry  { background: #6a1b9a; border-color: #ab47bc; }
+  .preset-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+  .preset-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: #fff;
+    margin-bottom: 4px;
+  }
+  .preset-sub { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .preset-tag {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 8px; border-radius: 100px;
+  }
+  .selected .preset-tag { background: rgba(255,255,255,0.25); color: #fff; }
+
+  .preset-info-bar {
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 13px; line-height: 1.6;
+    display: none;
+    animation: fadeUp 0.3s ease both;
+  }
+  .preset-info-bar.show { display: block; }
+  .preset-info-bar.cool { background: rgba(21,101,192,0.15); border: 1px solid rgba(66,165,245,0.3); color: #90caf9; }
+  .preset-info-bar.warm { background: rgba(191,54,12,0.15); border: 1px solid rgba(255,112,67,0.3); color: #ffab91; }
+  .preset-info-bar.dry  { background: rgba(106,27,154,0.15); border: 1px solid rgba(171,71,188,0.3); color: #ce93d8; }
+  .preset-info-bar strong { color: #fff; }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 0 2rem 80px; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ── REMOTE ── */
+  .remote-sticky { position: sticky; top: 80px; }
+  .remote-body {
+    background: linear-gradient(160deg, #f7f7f7 0%, #ebebeb 100%);
+    border-radius: 26px 26px 44px 44px;
+    border: 2px solid #ddd;
+    padding: 14px 16px 32px;
+    box-shadow: 6px 6px 0 #d5d5d5, -2px -2px 0 #fff, inset 0 1px 0 rgba(255,255,255,0.8);
+    font-family: Arial, sans-serif;
+    position: relative;
+  }
+  .ir-nub {
+    width: 22px; height: 9px;
+    background: #1a1a1a;
+    border-radius: 5px;
+    margin: 0 auto 10px;
+  }
+  .remote-brand {
+    text-align: center; font-size: 9px; color: #999;
+    letter-spacing: 2px; font-weight: 700; margin-bottom: 10px;
+  }
+
+  /* LCD */
+  .lcd-shell {
+    background: #1c1c1c;
+    border-radius: 8px; padding: 5px; margin-bottom: 12px;
+    border: 1.5px solid #111;
+  }
+  .lcd {
+    background: var(--lcd-bg);
+    border-radius: 5px; padding: 8px 10px 10px;
+    min-height: 100px;
+    border: 1px solid #8a9e78;
+    position: relative;
+  }
+  .lcd-r1 { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px; }
+  .lcd-mode-sym { font-size: 16px; color: var(--lcd-dark); font-weight: 900; transition: all 0.3s; }
+  .lcd-dots { display: flex; gap: 3px; align-items: center; }
+  .ldot { width: 6px; height: 6px; border-radius: 50%; background: var(--lcd-dark); }
+  .ldot.dim { background: transparent; border: 1.5px solid #7a9a6a; }
+  .lcd-main { display: flex; align-items: flex-start; gap: 4px; margin: 2px 0; }
+  .lcd-num {
+    font-size: 50px; font-weight: 900;
+    color: var(--lcd-dark);
+    font-family: 'Courier New', monospace;
+    line-height: 1; letter-spacing: -3px;
+    transition: all 0.2s;
+  }
+  .lcd-unit-block { padding-top: 6px; }
+  .lcd-unit { font-size: 13px; font-weight: 700; color: var(--lcd-dark); }
+  .lcd-setlabel { font-size: 7px; color: #2a4a2a; font-weight: 700; letter-spacing: 0.5px; display: block; }
+  .lcd-turbo {
+    background: var(--lcd-dark); color: var(--lcd-bg);
+    font-size: 7px; font-weight: 900;
+    padding: 1px 5px; border-radius: 2px;
+    letter-spacing: 1px; display: inline-block;
+    margin-top: 3px; opacity: 0; transition: opacity 0.3s;
+  }
+  .lcd-turbo.on { opacity: 1; }
+  .lcd-btm { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+  .lcd-fan { width: 15px; height: 15px; border: 2px solid var(--lcd-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .lcd-fan-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--lcd-dark); }
+  .lcd-swing { font-size: 10px; color: var(--lcd-dark); font-weight: 900; transition: opacity 0.3s; }
+  .lcd-sleep-sym { font-size: 11px; color: var(--lcd-dark); opacity: 0.25; transition: opacity 0.3s; }
+  .lcd-wifi { font-size: 12px; color: var(--lcd-dark); }
+
+  /* Temp control */
+  .temp-section { margin-bottom: 10px; }
+  .tc-label { text-align: center; font-size: 7px; color: #aaa; letter-spacing: 2px; font-weight: 700; margin-bottom: 5px; }
+  .temp-ctrl { display: flex; align-items: center; justify-content: center; }
+  .btn-tm {
+    width: 56px; height: 28px;
+    background: #ececec; border: 1.5px solid #ccc;
+    font-size: 18px; font-weight: 700; color: #333;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.1s; user-select: none;
+  }
+  .btn-tm:first-child { border-radius: 6px 0 0 6px; }
+  .btn-tm:last-child  { border-radius: 0 6px 6px 0; }
+  .btn-tm:active { background: #d0d0d0; }
+  .temp-mid-display {
+    width: 54px; height: 28px;
+    background: #1a1a1a; color: #b8c9a3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900;
+    font-family: 'Courier New', monospace;
+    border-top: 1.5px solid #333; border-bottom: 1.5px solid #333;
+    transition: all 0.2s;
+  }
+
+  /* Remote buttons */
+  .rbtn-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 5px; }
+  .rbtn {
+    background: #ebebeb; border: 1.5px solid #d0d0d0;
+    border-radius: 8px; font-size: 8px; font-weight: 700; color: #333;
+    cursor: pointer; padding: 7px 3px 6px;
+    text-align: center; letter-spacing: 0.3px;
+    user-select: none; transition: all 0.15s; line-height: 1.3;
+  }
+  .rbtn:hover { background: #ddd; }
+  .rbtn:active { transform: scale(0.93); }
+  .rbtn.on { background: #d4edda; border-color: #5cb85c; color: #155724; }
+  .rbtn-icon { font-size: 12px; display: block; margin-bottom: 2px; }
+  .power-wrap { display: flex; justify-content: center; align-items: center; }
+  .btn-power {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #e53935; border: 2.5px solid #b71c1c;
+    color: white; font-size: 14px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; user-select: none;
+    box-shadow: 0 3px 8px rgba(229,57,53,0.4);
+  }
+  .btn-power:hover { background: #ef5350; box-shadow: 0 4px 14px rgba(229,57,53,0.5); }
+  .btn-power:active { transform: scale(0.9); }
+  .btn-power.off { background: #757575; border-color: #424242; box-shadow: none; }
+  .mode-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 4px; margin-bottom: 5px; }
+  .mrbtn {
+    background: #ebebeb; border: 1.5px solid #d0d0d0;
+    border-radius: 6px; font-size: 7px; font-weight: 700; color: #444;
+    cursor: pointer; padding: 5px 2px; text-align: center;
+    transition: all 0.15s; user-select: none;
+  }
+  .mrbtn:hover { background: #ddd; }
+  .mrbtn.selected { background: #1565c0; border-color: #0d47a1; color: #fff; }
+  .mrbtn span { font-size: 11px; display: block; margin-bottom: 2px; }
+
+  /* ── RIGHT PANEL ── */
+  .panel { display: flex; flex-direction: column; gap: 20px; }
+
+  .info-toast {
+    background: var(--card2);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 18px 20px;
+    min-height: 80px;
+    transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .info-toast::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent);
+    border-radius: 2px 0 0 2px;
+  }
+  .toast-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent); margin-bottom: 5px;
+  }
+  .toast-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .panel-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .panel-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--muted); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+
+  /* Guide items */
+  .guide-list { display: flex; flex-direction: column; gap: 10px; }
+  .guide-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .guide-item:hover { border-color: var(--border2); background: var(--card2); }
+  .guide-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(79,195,247,0.12);
+    color: var(--accent); font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .guide-content {}
+  .guide-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .guide-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* Tip box */
+  .tip-box {
+    background: rgba(79,195,247,0.06);
+    border: 1px solid rgba(79,195,247,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    font-size: 12px; color: #80cbc4; line-height: 1.6;
+    margin-top: 4px;
+  }
+  .tip-box strong { color: var(--accent); }
+
+  /* Screen legend */
+  .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .legend-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .legend-sym {
+    font-size: 14px; width: 24px; height: 24px;
+    background: rgba(79,195,247,0.1); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--accent);
+  }
+  .legend-text { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .legend-text strong { color: var(--text); font-size: 11px; display: block; }
+
+  /* Temp range visual */
+  .temp-range {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .temp-pill {
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 11px; font-weight: 500;
+    border: 1px solid;
+  }
+  .temp-pill.cool { background: rgba(21,101,192,0.15); border-color: rgba(66,165,245,0.3); color: #90caf9; }
+  .temp-pill.eco  { background: rgba(76,175,80,0.1);  border-color: rgba(102,187,106,0.3); color: #a5d6a7; }
+  .temp-pill.warm { background: rgba(191,54,12,0.15); border-color: rgba(255,112,67,0.3);  color: #ffab91; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 2rem;
+    text-align: center;
+    font-size: 12px; color: var(--muted);
+  }
+  footer strong { color: var(--text); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeUp 0.5s ease both; }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    .two-col { grid-template-columns: 1fr; }
+    .remote-sticky { position: static; }
+    .remote-body { max-width: 240px; margin: 0 auto; }
+    .presets-grid { grid-template-columns: 1fr; gap: 10px; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .main, .presets-section { padding-left: 1rem; padding-right: 1rem; }
+    .hero { padding: 50px 1rem 40px; }
+    .legend-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 500px) {
+    .presets-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .preset-card { padding: 16px 10px; }
+    .preset-icon { font-size: 1.8rem; }
+    .preset-name { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    ❄ Azone<span>-248</span> &nbsp;<span class="nav-badge">GUIDE</span>
+  </div>
+  <div class="nav-links">
+    <a href="#presets">Presets</a>
+    <a href="#remote">Remote</a>
+    <a href="#guide">How-to</a>
+    <a href="#screen">Screen</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">&#9733; Interactive Remote Guide</div>
+  <h1>Master Your <em>Azone-248</em><br>AC Remote</h1>
+  <p>Tap any preset to instantly configure your remote, or interact with every button to learn what it does — step by step.</p>
+</section>
+
+<!-- PRESETS -->
+<section class="presets-section" id="presets">
+  <div class="section-label">Quick Presets</div>
+  <div class="presets-grid">
+    <div class="preset-card cool" id="pre-cool" onclick="applyPreset('cool')">
+      <span class="preset-tag">24°C</span>
+      <span class="preset-icon">❄️</span>
+      <div class="preset-name">Cooling</div>
+      <div class="preset-sub">Cool · Auto fan · Swing ON</div>
+    </div>
+    <div class="preset-card warm" id="pre-warm" onclick="applyPreset('warm')">
+      <span class="preset-tag">28°C</span>
+      <span class="preset-icon">🔥</span>
+      <div class="preset-name">Warming</div>
+      <div class="preset-sub">Heat · Low fan · Swing ON</div>
+    </div>
+    <div class="preset-card dry" id="pre-dry" onclick="applyPreset('dry')">
+      <span class="preset-tag">26°C</span>
+      <span class="preset-icon">💧</span>
+      <div class="preset-name">Dry</div>
+      <div class="preset-sub">Dry · Auto fan · Swing OFF</div>
+    </div>
+  </div>
+  <div class="preset-info-bar cool" id="pinfo-cool">
+    <strong>❄️ Cooling preset applied!</strong> — Mode: COOL · 24°C · Fan AUTO · Swing ON. Ideal for hot summer days. Your room will cool down in approximately 10 minutes.
+  </div>
+  <div class="preset-info-bar warm" id="pinfo-warm">
+    <strong>🔥 Warming preset applied!</strong> — Mode: HEAT · 28°C · Fan LOW · Swing ON. Warms the room gently and evenly. Best for cold winter mornings.
+  </div>
+  <div class="preset-info-bar dry" id="pinfo-dry">
+    <strong>💧 Dry preset applied!</strong> — Mode: DRY · 26°C · Fan AUTO · Swing OFF. Removes humidity without heavy cooling. Perfect for monsoon / rainy season.
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main" id="remote">
+  <div class="two-col">
+
+    <!-- LEFT: REMOTE -->
+    <div class="remote-sticky">
+      <div class="section-label" style="margin-bottom:10px;">Live Remote</div>
+      <div class="remote-body">
+        <div class="ir-nub"></div>
+        <div class="remote-brand">Azone-248</div>
+
+        <!-- LCD -->
+        <div class="lcd-shell">
+          <div class="lcd">
+            <div class="lcd-r1">
+              <div class="lcd-mode-sym" id="lcd-icon">&#10052;</div>
+              <div class="lcd-dots">
+                <div class="ldot" id="ld1"></div>
+                <div class="ldot" id="ld2"></div>
+                <div class="ldot dim"></div>
+              </div>
+            </div>
+            <div class="lcd-main">
+              <div class="lcd-num" id="lcd-num">24</div>
+              <div class="lcd-unit-block">
+                <span class="lcd-unit">°C</span>
+                <span class="lcd-setlabel">SET TEMP</span>
+                <span class="lcd-turbo" id="lcd-turbo">TURBO</span>
+              </div>
+            </div>
+            <div class="lcd-btm">
+              <div class="lcd-fan"><div class="lcd-fan-dot"></div></div>
+              <div class="lcd-swing" id="lcd-swing">&#9660;&#9650;</div>
+              <div class="lcd-sleep-sym" id="lcd-sleep">&#9790;</div>
+              <div class="lcd-wifi">&#8767;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Temp -->
+        <div class="temp-section">
+          <div class="tc-label">— TEMP —</div>
+          <div class="temp-ctrl">
+            <button class="btn-tm" onclick="chTemp(-1)">&#8722;</button>
+            <div class="temp-mid-display" id="td">24</div>
+            <button class="btn-tm" onclick="chTemp(1)">&#43;</button>
+          </div>
+        </div>
+
+        <!-- Row: MODE / POWER / FAN -->
+        <div class="rbtn-grid" style="margin-bottom:5px;">
+          <button class="rbtn" onclick="cycleMode()">MODE</button>
+          <div class="power-wrap">
+            <button class="btn-power" id="btn-power" onclick="togglePower()">&#9211;</button>
+          </div>
+          <button class="rbtn" onclick="cycleFan()">FAN</button>
+        </div>
+
+        <!-- Mode selectors -->
+        <div class="mode-row">
+          <button class="mrbtn selected" id="mrbtn-COOL" onclick="setMode('COOL')"><span>&#10052;</span>COOL</button>
+          <button class="mrbtn" id="mrbtn-HEAT" onclick="setMode('HEAT')"><span>&#9728;</span>HEAT</button>
+          <button class="mrbtn" id="mrbtn-DRY"  onclick="setMode('DRY')"><span>~</span>DRY</button>
+          <button class="mrbtn" id="mrbtn-FAN"  onclick="setMode('FAN')"><span>&#12316;</span>FAN</button>
+          <button class="mrbtn" id="mrbtn-AUTO" onclick="setMode('AUTO')"><span>A</span>AUTO</button>
+        </div>
+
+        <!-- V.SWING / SLEEP / H.SWING -->
+        <div class="rbtn-grid">
+          <button class="rbtn" id="btn-vswing" onclick="toggleRbtn('btn-vswing','V.SWING','Moves the AC louver up and down automatically to spread cool air evenly across the room.')">
+            <span class="rbtn-icon">&#8597;</span>V.SWING
+          </button>
+          <button class="rbtn" id="btn-sleep" onclick="toggleSleep()">
+            <span class="rbtn-icon">&#9790;</span>SLEEP
+          </button>
+          <button class="rbtn" id="btn-hswing" onclick="toggleRbtn('btn-hswing','H.SWING','Moves the louver left and right, distributing air across the full width of the room.')">
+            <span class="rbtn-icon">&#8596;</span>H.SWING
+          </button>
+        </div>
+
+        <!-- SAVER / LAMP / TURBO -->
+        <div class="rbtn-grid">
+          <button class="rbtn" id="btn-saver" onclick="toggleRbtn('btn-saver','SAVER','Energy Saver: fan pauses when set temperature is reached. Reduces electricity usage significantly.')">
+            <span class="rbtn-icon">&#9889;</span>SAVER
+          </button>
+          <button class="rbtn" id="btn-lamp" onclick="toggleRbtn('btn-lamp','LAMP','Toggles the indoor unit LED display. Turn it off to avoid light disturbance while sleeping.')">
+            <span class="rbtn-icon">&#128161;</span>LAMP
+          </button>
+          <button class="rbtn" id="btn-turbo" onclick="toggleTurbo()">
+            <span class="rbtn-icon">&#9889;&#9889;</span>TURBO
+          </button>
+        </div>
+
+        <!-- TIMER ON / SET / TIMER OFF -->
+        <div class="rbtn-grid">
+          <button class="rbtn" onclick="showToast('TIMER ON','Press TIMER ON → use +/− to set delay hours → press SET. AC turns ON after countdown. Only works when AC is OFF.')">
+            <span class="rbtn-icon">&#9201;+</span>TIMER ON
+          </button>
+          <button class="rbtn" onclick="showToast('SET','Confirms your timer setting. Always press SET after adjusting TIMER ON or TIMER OFF duration.')">
+            <span class="rbtn-icon">&#10003;</span>SET
+          </button>
+          <button class="rbtn" onclick="showToast('TIMER OFF','Press TIMER OFF → use +/− to set hours → press SET. AC shuts off automatically. Perfect for sleeping!')">
+            <span class="rbtn-icon">&#9201;&#8722;</span>TIMER OFF
+          </button>
+        </div>
+
+        <!-- TEMP / blank / WIFI ADJ -->
+        <div class="rbtn-grid">
+          <button class="rbtn" onclick="showToast('TEMP','Switches the LCD between displaying room temperature and the set temperature on compatible models.')">
+            <span class="rbtn-icon">°C</span>TEMP
+          </button>
+          <div></div>
+          <button class="rbtn" onclick="showToast('WIFI ADJ','Connects your AC to home WiFi for smartphone app control. Hold for 5 seconds to enter pairing mode.')">
+            <span class="rbtn-icon">&#8767;</span>WIFI ADJ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PANEL -->
+    <div class="panel" id="guide">
+
+      <!-- Toast -->
+      <div class="info-toast" id="toast">
+        <div class="toast-title" id="toast-title">Tap any button</div>
+        <div class="toast-desc" id="toast-desc">Click a button on the remote or a preset card above to see a live explanation here.</div>
+      </div>
+
+      <!-- How to use -->
+      <div class="panel-card">
+        <div class="panel-card-title">How to Use</div>
+        <div class="guide-list">
+          <div class="guide-item">
+            <div class="guide-num">1</div>
+            <div class="guide-content">
+              <div class="guide-title">Power On</div>
+              <div class="guide-desc">Press the red circular power button. The LCD screen lights up and the AC starts within seconds.</div>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-num">2</div>
+            <div class="guide-content">
+              <div class="guide-title">Choose a Preset or Mode</div>
+              <div class="guide-desc">Tap a preset card above (Cooling / Warming / Dry) for one-tap setup, or manually choose MODE and adjust settings.</div>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-num">3</div>
+            <div class="guide-content">
+              <div class="guide-title">Set Temperature with +/−</div>
+              <div class="guide-desc">Press the + or − buttons to adjust temperature. The LCD updates instantly.</div>
+              <div class="temp-range">
+                <span class="temp-pill cool">16–22°C Cool</span>
+                <span class="temp-pill eco">24–26°C Ideal</span>
+                <span class="temp-pill warm">27–30°C Warm</span>
+              </div>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-num">4</div>
+            <div class="guide-content">
+              <div class="guide-title">Activate Swing for Even Airflow</div>
+              <div class="guide-desc">Press V.SWING to move the louver up/down automatically, spreading cool air evenly across the room.</div>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-num">5</div>
+            <div class="guide-content">
+              <div class="guide-title">Use Sleep Mode at Night</div>
+              <div class="guide-desc">Press SLEEP before bed. The AC gradually raises temperature by 1°C/hr over 3 hours — saving energy and keeping you comfortable.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer guide -->
+      <div class="panel-card">
+        <div class="panel-card-title">Using the Timer</div>
+        <div class="guide-list">
+          <div class="guide-item">
+            <div class="guide-num">①</div>
+            <div class="guide-content">
+              <div class="guide-title">Press TIMER ON or TIMER OFF</div>
+              <div class="guide-desc">Timer icon flashes on the LCD screen.</div>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-num">②</div>
+            <div class="guide-content">
+              <div class="guide-title">Set Hours with +/−</div>
+              <div class="guide-desc">Each press adjusts in 0.5 or 1-hour steps (up to 24 hours).</div>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-num">③</div>
+            <div class="guide-content">
+              <div class="guide-title">Press SET to Confirm</div>
+              <div class="guide-desc">Timer icon stays solid on LCD. AC will turn on or off automatically.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top:12px;">
+          <strong>Night tip:</strong> Set TIMER OFF to 2 hours before sleep. The AC shuts off automatically, saving electricity while you sleep comfortably.
+        </div>
+      </div>
+
+      <!-- Screen legend -->
+      <div class="panel-card" id="screen">
+        <div class="panel-card-title">Screen Guide</div>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <div class="legend-sym">❄</div>
+            <div class="legend-text"><strong>Mode icon</strong>Snowflake = Cool, Sun = Heat, ~ = Dry</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-sym">24</div>
+            <div class="legend-text"><strong>Temperature</strong>Current set temperature in °C</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-sym">☾</div>
+            <div class="legend-text"><strong>Sleep symbol</strong>Sleep mode is active when visible</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-sym">▼▲</div>
+            <div class="legend-text"><strong>Swing arrows</strong>Louver moving up/down automatically</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-sym">T</div>
+            <div class="legend-text"><strong>TURBO badge</strong>Turbo mode active — max power</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-sym">⌇</div>
+            <div class="legend-text"><strong>WiFi signal</strong>Connected to home network</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pro tips -->
+      <div class="panel-card">
+        <div class="panel-card-title">Pro Tips</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="tip-box">
+            <strong>Save electricity:</strong> Set 26°C instead of 22°C — saves ~6% energy per degree.
+          </div>
+          <div class="tip-box">
+            <strong>Monsoon comfort:</strong> Use DRY mode when air feels sticky — removes humidity without heavy cooling.
+          </div>
+          <div class="tip-box">
+            <strong>Remote not working?</strong> Point remote at phone camera and press a button — you'll see a purple flash if IR is working. If not, replace batteries.
+          </div>
+          <div class="tip-box">
+            <strong>Restart rule:</strong> Always wait 3 minutes after turning off before turning the AC back on. This protects the compressor.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Azone-248 AC Remote Guide</strong> &nbsp;·&nbsp; Interactive reference for all buttons and functions &nbsp;·&nbsp; Made with ❄️
+</footer>
+
+<script>
+  var temp = 24, powered = true, turbo = false, sleepOn = false;
+  var currentMode = 'COOL';
+  var modeList = ['COOL','HEAT','DRY','FAN','AUTO'];
+  var modeIdx = 0;
+  var modeIcons = {COOL:'&#10052;',HEAT:'&#9728;',DRY:'~',FAN:'&#12316;',AUTO:'A'};
+  var modeDesc = {
+    COOL:'Cools the room by removing heat. Best set at 24–26°C for comfort and efficiency.',
+    HEAT:'Heats the room using reverse-cycle. Best at 20–22°C for winter warmth.',
+    DRY:'Removes humidity without heavy cooling — perfect for monsoon and rainy days.',
+    FAN:'Fan only — no temperature change. Very energy efficient, great for mild weather.',
+    AUTO:'AC automatically switches cool/heat to maintain your exact set temperature.'
+  };
+  var fanList = ['AUTO','LOW','MED','HIGH'];
+  var fanIdx = 0;
+
+  function showToast(title, desc) {
+    document.getElementById('toast-title').textContent = title;
+    document.getElementById('toast-desc').textContent = desc;
+    var t = document.getElementById('toast');
+    t.style.borderColor = 'rgba(79,195,247,0.4)';
+    setTimeout(function(){ t.style.borderColor = ''; }, 600);
+  }
+
+  function chTemp(d) {
+    temp = Math.min(30, Math.max(16, temp + d));
+    document.getElementById('lcd-num').textContent = temp;
+    document.getElementById('td').textContent = temp;
+    var desc = temp <= 22 ? 'Very cool — ideal for peak summer heat.' :
+               temp <= 24 ? 'Comfortable and efficient. Great all-day setting.' :
+               temp <= 26 ? 'Energy saving range. Recommended for most users!' :
+                            'Warm setting — suitable for heating or mild weather.';
+    showToast('Temperature: ' + temp + '°C', desc);
+  }
+
+  function setMode(m) {
+    currentMode = m;
+    modeIdx = modeList.indexOf(m);
+    document.querySelectorAll('.mrbtn').forEach(function(b){ b.classList.remove('selected'); });
+    document.getElementById('mrbtn-'+m).classList.add('selected');
+    document.getElementById('lcd-icon').innerHTML = modeIcons[m];
+    showToast('Mode: ' + m, modeDesc[m]);
+  }
+
+  function cycleMode() {
+    modeIdx = (modeIdx + 1) % modeList.length;
+    setMode(modeList[modeIdx]);
+  }
+
+  function cycleFan() {
+    fanIdx = (fanIdx + 1) % fanList.length;
+    var f = fanList[fanIdx];
+    var d = {AUTO:'Auto adjusts fan speed based on room temp.',LOW:'Quiet, gentle airflow — good for sleeping.',MED:'Balanced airflow for normal use.',HIGH:'Maximum airflow — cools the room fastest.'}[f];
+    showToast('Fan Speed: ' + f, d);
+  }
+
+  function togglePower() {
+    powered = !powered;
+    document.getElementById('btn-power').classList.toggle('off', !powered);
+    var op = powered ? '1' : '0.3';
+    document.getElementById('lcd-num').style.opacity = op;
+    document.getElementById('lcd-icon').style.opacity = op;
+    showToast('Power ' + (powered ? 'ON' : 'OFF'), powered ?
+      'AC turned ON. Cooling/heating begins in a few seconds.' :
+      'AC turned OFF. Wait at least 3 minutes before turning on again to protect the compressor.');
+  }
+
+  function toggleSleep() {
+    sleepOn = !sleepOn;
+    document.getElementById('btn-sleep').classList.toggle('on', sleepOn);
+    document.getElementById('lcd-sleep').style.opacity = sleepOn ? '1' : '0.25';
+    showToast('Sleep Mode ' + (sleepOn ? 'ON' : 'OFF'), sleepOn ?
+      'Sleep mode active — temperature rises 1°C per hour for 3 hours. Saves power and keeps you comfortable overnight.' :
+      'Sleep mode deactivated. AC runs at your set temperature normally.');
+  }
+
+  function toggleTurbo() {
+    turbo = !turbo;
+    document.getElementById('btn-turbo').classList.toggle('on', turbo);
+    document.getElementById('lcd-turbo').classList.toggle('on', turbo);
+    showToast('Turbo ' + (turbo ? 'ON' : 'OFF'), turbo ?
+      'TURBO mode active — running at maximum power for fastest possible cooling or heating. Auto-stops after 30 minutes.' :
+      'Turbo mode deactivated. AC returns to normal operation.');
+  }
+
+  function toggleRbtn(id, label, desc) {
+    var el = document.getElementById(id);
+    el.classList.toggle('on');
+    var on = el.classList.contains('on');
+    if (id === 'btn-vswing') {
+      document.getElementById('lcd-swing').style.opacity = on ? '1' : '0.3';
+    }
+    showToast(label + (on ? ' ON' : ' OFF'), desc + (on ? ' Now active.' : ' Now inactive.'));
+  }
+
+  function applyPreset(p) {
+    document.querySelectorAll('.preset-card').forEach(function(el){ el.classList.remove('selected'); });
+    document.querySelectorAll('.preset-info-bar').forEach(function(el){ el.classList.remove('show'); });
+    document.getElementById('pre-' + p).classList.add('selected');
+    document.getElementById('pinfo-' + p).classList.add('show');
+
+    if (!powered) {
+      powered = true;
+      document.getElementById('btn-power').classList.remove('off');
+      document.getElementById('lcd-num').style.opacity = '1';
+      document.getElementById('lcd-icon').style.opacity = '1';
+    }
+
+    if (p === 'cool') {
+      temp = 24; setMode('COOL');
+      document.getElementById('btn-vswing').classList.add('on');
+      document.getElementById('lcd-swing').style.opacity = '1';
+      showToast('❄ Cooling Preset Applied', 'Mode: COOL · 24°C · Fan AUTO · Swing ON. Room will cool down in approximately 10 minutes.');
+    } else if (p === 'warm') {
+      temp = 28; setMode('HEAT');
+      document.getElementById('btn-vswing').classList.add('on');
+      document.getElementById('lcd-swing').style.opacity = '1';
+      showToast('🔥 Warming Preset Applied', 'Mode: HEAT · 28°C · Fan LOW · Swing ON. Room warms gently and evenly. Best for cold mornings.');
+    } else if (p === 'dry') {
+      temp = 26; setMode('DRY');
+      document.getElementById('btn-vswing').classList.remove('on');
+      document.getElementById('lcd-swing').style.opacity = '0.3';
+      showToast('💧 Dry Preset Applied', 'Mode: DRY · 26°C · Fan AUTO · Swing OFF. Removes humidity without heavy cooling. Ideal for monsoon season.');
+    }
+    document.getElementById('lcd-num').textContent = temp;
+    document.getElementById('td').textContent = temp;
+
+    document.getElementById('guide').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
